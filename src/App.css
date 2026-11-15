@@ -1,0 +1,335 @@
+body {
+  background: #f4f2ed;
+}
+
+.site-header {
+  padding: 28px 40px;
+  color: #f7f2e8;
+  background: #171717;
+  border-bottom: 4px solid #b79a62;
+}
+
+.site-header h1 {
+  margin: 0 0 18px;
+  color: #d7bc82;
+}
+
+.site-header nav {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+}
+
+.site-header a {
+  color: #f7f2e8;
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  color: #d7bc82;
+}
+
+main {
+  max-width: 900px;
+  min-height: 60vh;
+  margin: 32px auto;
+  padding: 32px;
+  background: #fffdfa;
+}
+
+footer {
+  padding: 24px;
+  color: #f7f2e8;
+  background: #171717;
+  text-align: center;
+}
+
+.blog-post {
+  margin: 24px 0;
+  padding: 28px;
+  border: 1px solid #d9d3c7;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 3px 12px #17171712;
+}
+
+.blog-post h3 {
+  margin-top: 0;
+  color: #806135;
+  font-size: 1.5rem;
+}
+
+.post-details {
+  color: #5c5851;
+  line-height: 1.7;
+}
+
+.comments {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #d9d3c7;
+}
+
+.comments h4 {
+  margin: 0 0 16px;
+  color: #806135;
+  font-size: 1.25rem;
+}
+
+.comments form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.comments label {
+  font-weight: bold;
+}
+
+.comments textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b9b3a8;
+  border-radius: 7px;
+  font: inherit;
+  resize: vertical;
+}
+
+.comments button {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 7px;
+  color: #171717;
+  background: #d7bc82;
+  font: inherit;
+  cursor: pointer;
+}
+
+.comments button:hover {
+  background: #c4a565;
+}
+
+.comments li {
+  margin: 8px 0;
+}
+
+.like-button {
+  padding: 8px 16px;
+  border: 1px solid #a78955;
+  border-radius: 7px;
+  color: #6f5128;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.like-button[aria-pressed="true"] {
+  color: #171717;
+  background: #d7bc82;
+}
+
+
+
+/* Contact Page */
+.contact-page {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.contact-page h2 {
+  color: #806135;
+}
+
+.contact-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.contact-page input,
+.contact-page textarea,
+.comments input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b9b3a8;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.contact-page textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-page button {
+  align-self: flex-start;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 7px;
+  background: #d7bc82;
+  color: #171717;
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-page button:hover {
+  background: #c4a565;
+}
+
+/* Blog Post Links */
+.blog-post + a {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #806135;
+  font-weight: bold;
+}
+
+.blog-post + a:hover {
+  color: #b79a62;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .site-header {
+    padding: 20px;
+  }
+
+  .site-header nav {
+    gap: 20px;
+  }
+
+  main {
+    margin: 16px;
+    padding: 20px;
+  }
+
+  .blog-post {
+    padding: 18px;
+  }
+}
+
+
+
+/* Theme Toggle Button */
+.theme-toggle {
+  padding: 8px 16px;
+  border: 1px solid #d7bc82;
+  border-radius: 7px;
+  background: transparent;
+  color: #d7bc82;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #d7bc82;
+  color: #171717;
+}
+
+/* Shared Theme Layout */
+.app {
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark Mode */
+.app.dark {
+  background: #171717;
+  color: #f7f2e8;
+}
+
+.app.dark main {
+  background: #242424;
+  color: #f7f2e8;
+}
+
+.app.dark .blog-post {
+  background: #303030;
+  border-color: #806135;
+  color: #f7f2e8;
+}
+
+.app.dark .blog-post h2,
+.app.dark .blog-post h3,
+.app.dark .comments h4,
+.app.dark .contact-page h2 {
+  color: #d7bc82;
+}
+
+.app.dark .post-details {
+  color: #d3c9b7;
+}
+
+.app.dark .comments {
+  border-color: #806135;
+}
+
+.app.dark .comments input,
+.app.dark .comments textarea,
+.app.dark .contact-page input,
+.app.dark .contact-page textarea {
+  background: #404040;
+  color: white;
+  border-color: #806135;
+}
+
+.app.dark .like-button {
+  background: #303030;
+  color: #d7bc82;
+}
+
+.app.dark .like-button[aria-pressed="true"] {
+  background: #d7bc82;
+  color: #171717;
+}
+
+/* Light Mode */
+.app.light {
+  background: #f4f2ed;
+  color: #171717;
+}
+
+.app.light main {
+  background: #fffdfa;
+  color: #171717;
+}
+
+.app.light .blog-post {
+  background: white;
+  border-color: #d9d3c7;
+  color: #171717;
+}
+
+.app.light .blog-post h2,
+.app.light .blog-post h3,
+.app.light .comments h4,
+.app.light .contact-page h2 {
+  color: #806135;
+}
+
+.app.light .post-details {
+  color: #5c5851;
+}
+
+.app.light .like-button {
+  background: white;
+  color: #6f5128;
+}
+
+.app.light .like-button[aria-pressed="true"] {
+  background: #d7bc82;
+  color: #171717;
+}
+
+/* Navigation on Smaller Screens */
+@media (max-width: 600px) {
+  .site-header nav {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
