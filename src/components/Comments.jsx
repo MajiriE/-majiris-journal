@@ -1,7 +1,11 @@
 
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router'
+import { useUser } from '../context/UserContext.jsx'
 
 function Comments({ postId }) {
+  const { isAuthenticated } = useUser()
+
   const [comments, setComments] = useState([])
   const [newComment, setNewComment] = useState('')
   const [commentName, setCommentName] = useState('')
@@ -52,6 +56,8 @@ function Comments({ postId }) {
 
   async function handleSubmit(event) {
     event.preventDefault()
+
+    if (!isAuthenticated) return
 
     const text = newComment.trim()
     const name = commentName.trim()
@@ -107,8 +113,10 @@ function Comments({ postId }) {
     <section className="comments">
       <h4>Comments</h4>
 
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="comment-name">Your Name</label>
+      {isAuthenticated ? (
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="comment-name">Your Name</label>
+
           <input
             id="comment-name"
             type="text"
@@ -117,23 +125,32 @@ function Comments({ postId }) {
             placeholder="Enter your name"
             required
           />
-        <label htmlFor="new-comment">Add a comment</label>
 
-        <textarea
-          id="new-comment"
-          value={newComment}
-          onChange={(event) => setNewComment(event.target.value)}
-          placeholder="Write your comment here..."
-          rows="3"
-          required
-        />
+          <label htmlFor="new-comment">Add a comment</label>
 
-        <button type="submit" disabled={submitting}>
-          {submitting ? 'Submitting...' : 'Submit'}
-        </button>
+          <textarea
+            id="new-comment"
+            value={newComment}
+            onChange={(event) => setNewComment(event.target.value)}
+            placeholder="Write your comment here..."
+            rows="3"
+            required
+          />
 
-        {submitError && <p role="alert">{submitError}</p>}
-      </form>
+          <button type="submit" disabled={submitting}>
+            {submitting ? 'Submitting...' : 'Submit'}
+          </button>
+
+          {submitError && <p role="alert">{submitError}</p>}
+        </form>
+      ) : (
+        <div className="comment-login-message">
+          <p>
+            Please <Link to="/login">log in</Link> to leave a comment
+            and join the conversation.
+          </p>
+        </div>
+      )}
 
       <h5>Existing Comments:</h5>
 
