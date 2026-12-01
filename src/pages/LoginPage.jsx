@@ -62,8 +62,8 @@ function LoginPage() {
         <button type="submit">Login</button>
 
         <div className="demo-credentials">
-          <p>Demo username: admin</p>
-          <p>Demo password: journal123</p>
+          <p>Demo username: majiri</p>
+          <p>Demo password: react</p>
         </div>
       </form>
     </div>

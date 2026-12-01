@@ -10,7 +10,7 @@ export function UserProvider({ children }) {
   });
 
   const login = (username, password) => {
-    if (username === "admin" && password === "journal123") {
+    if (username === "majiri" && password === "react") {
       const userData = { username };
 
       setUser(userData);
